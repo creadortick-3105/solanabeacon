@@ -5,15 +5,15 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-    title: 'Solana Beacon - Blockchain Transaction Verification',
+    title: 'Solanabeacon - Blockchain Transaction Verification',
     description: 'Professional blockchain transaction verification with cryptographic Merkle proofs for Solana. Verify transaction integrity with AI-powered analysis and downloadable certificates.',
     keywords: 'solana, blockchain, verification, merkle proof, cryptocurrency, transaction, audit, security',
-    authors: [{ name: 'Solana Beacon Team' }],
+    authors: [{ name: 'Solanabeacon Team' }],
     openGraph: {
-        title: 'Solana Beacon - Blockchain Transaction Verification',
+        title: 'Solanabeacon - Blockchain Transaction Verification',
         description: 'Verify Solana transactions with cryptographic Merkle proofs',
         url: 'https://solanabeacon.com',
-        siteName: 'Solana Beacon',
+        siteName: 'Solanabeacon',
         images: [
             {
                 url: '/og-image.png',

@@ -38,7 +38,7 @@ export default function HomePage() {
                     <div className="flex justify-between items-center h-16">
                         <div className="flex items-center space-x-2">
                             <Shield className="w-8 h-8 text-solana-purple" />
-                            <span className="text-xl font-bold gradient-text">Solana Beacon</span>
+                            <span className="text-xl font-bold gradient-text">Solanabeacon</span>
                         </div>
                         <div className="hidden md:flex items-center space-x-8">
                             <Link href="#features" className="text-gray-300 hover:text-white transition">
@@ -49,6 +49,9 @@ export default function HomePage() {
                             </Link>
                             <Link href="#pricing" className="text-gray-300 hover:text-white transition">
                                 Pricing
+                            </Link>
+                            <Link href="/register" className="text-gray-300 hover:text-white transition">
+                                Register
                             </Link>
                             <Link href="/verify" className="btn-primary">
                                 Verify Transaction
@@ -252,7 +255,7 @@ export default function HomePage() {
                         <div>
                             <div className="flex items-center space-x-2 mb-4">
                                 <Shield className="w-6 h-6 text-solana-purple" />
-                                <span className="font-bold">Solana Beacon</span>
+                                <span className="font-bold">Solanabeacon</span>
                             </div>
                             <p className="text-gray-400 text-sm">
                                 Professional blockchain transaction verification for Solana
@@ -272,7 +275,7 @@ export default function HomePage() {
                             <h4 className="font-bold mb-4">Resources</h4>
                             <ul className="space-y-2 text-gray-400 text-sm">
                                 <li><a href="#" className="hover:text-white transition">Documentation</a></li>
-                                <li><a href="#" className="hover:text-white transition">API</a></li>
+                                <li><Link href="/api-docs" className="hover:text-white transition">API</Link></li>
                                 <li><a href="#" className="hover:text-white transition">Support</a></li>
                             </ul>
                         </div>
@@ -291,7 +294,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
-                        <p>&copy; 2024 Solana Beacon. All rights reserved.</p>
+                        <p>&copy; 2024 Solanabeacon. All rights reserved.</p>
                     </div>
                 </div>
             </footer>

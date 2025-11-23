@@ -25,10 +25,31 @@ class SolanaConnectionManager {
     constructor(config: SolanaConnectionConfig) {
         this.config = config;
 
+        // Custom fetch with retry logic for rate limiting
+        const fetchWithRetry = async (url: string, options: any, retries = 3, backoff = 1000): Promise<Response> => {
+            try {
+                const response = await fetch(url, options);
+                if (response.status === 429 && retries > 0) {
+                    logger.warn(`Rate limited (429), retrying in ${backoff}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, backoff));
+                    return fetchWithRetry(url, options, retries - 1, backoff * 2);
+                }
+                return response;
+            } catch (error) {
+                if (retries > 0) {
+                    logger.warn(`Fetch error, retrying in ${backoff}ms...`, { error });
+                    await new Promise(resolve => setTimeout(resolve, backoff));
+                    return fetchWithRetry(url, options, retries - 1, backoff * 2);
+                }
+                throw error;
+            }
+        };
+
         const connectionConfig: ConnectionConfig = {
             commitment: config.commitment || 'confirmed',
             wsEndpoint: config.wsEndpoint,
             confirmTransactionInitialTimeout: config.confirmTransactionInitialTimeout || 60000,
+            fetch: fetchWithRetry,
         };
 
         this.connection = new Connection(config.rpcUrl, connectionConfig);

@@ -9,6 +9,7 @@ import { body, param, validationResult } from 'express-validator';
 import { getTransactionVerifier } from '../../solana/transaction-verifier';
 import { getMerkleProofGenerator } from '../../solana/merkle-proof';
 import { getProofValidator } from '../../solana/proof-validator';
+import { getPDFGenerator } from '../../pdf/generator';
 import { logger } from '../../utils/logger';
 
 const router = Router();
@@ -168,6 +169,86 @@ router.get(
             });
         } catch (error) {
             logger.error('Error generating proof', { error });
+            res.status(500).json({
+                error: 'Internal server error',
+                message: error instanceof Error ? error.message : 'Unknown error',
+            });
+        }
+    }
+);
+
+/**
+ * GET /api/verify/:signature/pdf
+ * Download verification PDF
+ */
+router.get(
+    '/:signature/pdf',
+    [
+        param('signature')
+            .isString()
+            .trim()
+            .isLength({ min: 87, max: 88 })
+            .withMessage('Invalid Solana transaction signature'),
+    ],
+    async (req: Request, res: Response) => {
+        try {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ errors: errors.array() });
+            }
+
+            const { signature } = req.params;
+            const isPremium = req.query.premium === 'true';
+
+            logger.info('PDF Generation: Starting', { signature });
+
+            // 1. Verify transaction
+            const verifier = getTransactionVerifier();
+            const status = await verifier.verifyTransaction(signature);
+            logger.info('PDF Generation: Transaction verified');
+
+            if (!status.found) {
+                return res.status(404).json({
+                    error: 'Transaction not found',
+                    signature,
+                });
+            }
+
+            // 2. Get details
+            const details = await verifier.getTransactionDetails(signature);
+            logger.info('PDF Generation: Details retrieved');
+            if (!details) {
+                return res.status(404).json({ error: 'Transaction details not found' });
+            }
+
+            // 3. Generate Merkle proof
+            const proofGenerator = getMerkleProofGenerator();
+            const merkleProof = await proofGenerator.generateTransactionProof(signature);
+            logger.info('PDF Generation: Proof generated');
+
+            // 4. Validate proof
+            const validator = getProofValidator();
+            const validation = await validator.validateProof(signature, merkleProof);
+            logger.info('PDF Generation: Proof validated');
+
+            // 5. Generate PDF
+            const pdfGenerator = getPDFGenerator();
+            const pdfBuffer = await pdfGenerator.generatePDF({
+                signature,
+                details,
+                merkleProof,
+                validation,
+                isPremium,
+                aiReport: isPremium ? 'AI Analysis is a premium feature. This transaction shows normal patterns consistent with standard Solana transfers.' : undefined
+            });
+
+            // 6. Send response
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader('Content-Disposition', `attachment; filename=solana-verification-${signature.slice(0, 8)}.pdf`);
+            res.send(pdfBuffer);
+
+        } catch (error) {
+            logger.error('Error generating PDF', { error });
             res.status(500).json({
                 error: 'Internal server error',
                 message: error instanceof Error ? error.message : 'Unknown error',

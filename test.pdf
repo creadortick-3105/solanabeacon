@@ -1,0 +1,1 @@
+{"error":"Internal server error","message":"Cannot find module '../../utils/logger'\nRequire stack:\n- /home/bigtraderblack/.gemini/antigravity/playground/fiery-whirlpool/backend/src/pdf/generator.ts"}

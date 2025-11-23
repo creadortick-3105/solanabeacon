@@ -115,9 +115,9 @@ export default function VerifyPage() {
                         <div className="glass-effect p-6 rounded-2xl">
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-2xl font-bold">Verification Result</h2>
-                                {result.status === 'finalized' ? (
+                                {result.status.finalized ? (
                                     <CheckCircle className="w-8 h-8 text-green-500" />
-                                ) : result.status === 'confirmed' ? (
+                                ) : result.status.confirmed ? (
                                     <AlertTriangle className="w-8 h-8 text-yellow-500" />
                                 ) : (
                                     <XCircle className="w-8 h-8 text-red-500" />
@@ -127,19 +127,19 @@ export default function VerifyPage() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <p className="text-gray-400 text-sm">Status</p>
-                                    <p className="font-bold capitalize">{result.status}</p>
+                                    <p className="font-bold capitalize">{result.status.finalized ? 'Finalized' : 'Confirmed'}</p>
                                 </div>
                                 <div>
                                     <p className="text-gray-400 text-sm">Success</p>
-                                    <p className="font-bold">{result.transaction.success ? 'Yes' : 'No'}</p>
+                                    <p className="font-bold">{result.details.status === 'success' ? 'Yes' : 'No'}</p>
                                 </div>
                                 <div>
                                     <p className="text-gray-400 text-sm">Slot</p>
-                                    <p className="font-mono text-sm">{result.transaction.slot}</p>
+                                    <p className="font-mono text-sm">{result.details.slot}</p>
                                 </div>
                                 <div>
                                     <p className="text-gray-400 text-sm">Fee</p>
-                                    <p className="font-mono text-sm">{result.transaction.fee / 1e9} SOL</p>
+                                    <p className="font-mono text-sm">{result.details.fee / 1e9} SOL</p>
                                 </div>
                             </div>
                         </div>
@@ -156,7 +156,7 @@ export default function VerifyPage() {
                                 </div>
                                 <div>
                                     <p className="text-gray-400 text-sm">Proof Elements</p>
-                                    <p className="text-sm">{result.merkleProof.proof.length} elements</p>
+                                    <p className="text-sm">{result.merkleProof.path.length} elements</p>
                                 </div>
                             </div>
                         </div>
@@ -169,8 +169,8 @@ export default function VerifyPage() {
                                     <div>
                                         <p className="text-gray-400 text-sm">Risk Level</p>
                                         <span className={`inline-block px-3 py-1 rounded-full text-sm font-bold ${result.aiAnalysis.riskLevel === 'low' ? 'bg-green-500/20 text-green-500' :
-                                                result.aiAnalysis.riskLevel === 'medium' ? 'bg-yellow-500/20 text-yellow-500' :
-                                                    'bg-red-500/20 text-red-500'
+                                            result.aiAnalysis.riskLevel === 'medium' ? 'bg-yellow-500/20 text-yellow-500' :
+                                                'bg-red-500/20 text-red-500'
                                             }`}>
                                             {result.aiAnalysis.riskLevel.toUpperCase()}
                                         </span>
@@ -187,13 +187,15 @@ export default function VerifyPage() {
                         <div className="glass-effect p-6 rounded-2xl">
                             <h3 className="text-xl font-bold mb-4">Download Certificate</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <button
-                                    onClick={() => handleDownloadPDF(false)}
+                                <a
+                                    href={apiClient.getDownloadUrl(signature, false)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="btn-secondary inline-flex items-center justify-center"
                                 >
                                     <Download className="w-5 h-5 mr-2" />
                                     Basic PDF (Free)
-                                </button>
+                                </a>
                                 <Link
                                     href={`/premium?signature=${signature}`}
                                     className="btn-primary inline-flex items-center justify-center"

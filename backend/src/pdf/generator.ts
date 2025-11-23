@@ -7,10 +7,10 @@
 import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import { createWriteStream } from 'fs';
-import { logger } from '../../utils/logger';
-import { TransactionDetails } from '../../solana/transaction-verifier';
-import { MerkleProof } from '../../solana/merkle-proof';
-import { ValidationResult } from '../../solana/proof-validator';
+import { logger } from '../utils/logger';
+import { TransactionDetails } from '../solana/transaction-verifier';
+import { MerkleProof } from '../solana/merkle-proof';
+import { ValidationResult } from '../solana/proof-validator';
 
 export interface PDFOptions {
     signature: string;
