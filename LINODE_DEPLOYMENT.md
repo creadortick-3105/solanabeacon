@@ -66,7 +66,7 @@ docker-compose --version
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/creadortick3105/solanabeacon.git
+git clone https://github.com/creadortick-3105/solanabeacon.git
 cd solanabeacon
 
 # Instalar dependencias

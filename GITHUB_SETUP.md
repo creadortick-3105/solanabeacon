@@ -1,6 +1,6 @@
 # 📦 Guía para Subir Solana Beacon a GitHub
 
-## 👤 Usuario GitHub: creadortick3105
+## 👤 Usuario GitHub: creadortick-3105
 
 ---
 
@@ -14,7 +14,7 @@ cd /home/bigtraderblack/.gemini/antigravity/playground/fiery-whirlpool
 git init
 
 # Configurar tu identidad
-git config user.name "creadortick3105"
+git config user.name "creadortick-3105"
 git config user.email "solanabeacon2.0@gmail.com"
 ```
 
@@ -35,7 +35,7 @@ git config user.email "solanabeacon2.0@gmail.com"
 
 ```bash
 # Agregar remote
-git remote add origin https://github.com/creadortick3105/solanabeacon.git
+git remote add origin https://github.com/creadortick-3105/solanabeacon.git
 
 # Verificar remote
 git remote -v
@@ -204,9 +204,9 @@ git push -u origin feature/nueva-funcionalidad
 ## 📧 Información del Proyecto
 
 **Nombre del Proyecto:** Solana Beacon  
-**Usuario GitHub:** creadortick3105  
+**Usuario GitHub:** creadortick-3105  
 **Email:** solanabeacon2.0@gmail.com  
-**Repositorio:** https://github.com/creadortick3105/solanabeacon  
+**Repositorio:** https://github.com/creadortick-3105/solanabeacon  
 **Licencia:** MIT  
 **Tecnologías:**
 - Frontend: Next.js 14, React, TypeScript, TailwindCSS
@@ -238,7 +238,7 @@ git push -u origin feature/nueva-funcionalidad
 ### Error: "remote origin already exists"
 ```bash
 git remote remove origin
-git remote add origin https://github.com/creadortick3105/solanabeacon.git
+git remote add origin https://github.com/creadortick-3105/solanabeacon.git
 ```
 
 ### Error: "failed to push some refs"
@@ -264,4 +264,4 @@ git push
 ## 📞 Contacto
 
 **Email:** solanabeacon2.0@gmail.com  
-**GitHub:** https://github.com/creadortick3105
+**GitHub:** https://github.com/creadortick-3105

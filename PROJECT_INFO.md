@@ -16,9 +16,9 @@
 
 ## 👤 Información del Propietario
 
-**Usuario GitHub:** creadortick3105  
+**Usuario GitHub:** creadortick-3105  
 **Email de Contacto:** solanabeacon2.0@gmail.com  
-**Repositorio GitHub:** https://github.com/creadortick3105/solanabeacon
+**Repositorio GitHub:** https://github.com/creadortick-3105/solanabeacon
 
 ---
 
@@ -310,7 +310,7 @@ npm run test:integration  # Tests de integración
 ## 📄 Licencia
 
 **Tipo:** MIT License  
-**Copyright:** © 2024 Solana Beacon - creadortick3105
+**Copyright:** © 2024 Solana Beacon - creadortick-3105
 
 **Permisos:**
 ✅ Uso comercial  
@@ -348,7 +348,7 @@ npm run test:integration  # Tests de integración
 ## 📞 Soporte y Contacto
 
 **Email Principal:** solanabeacon2.0@gmail.com  
-**GitHub Issues:** https://github.com/creadortick3105/solanabeacon/issues  
+**GitHub Issues:** https://github.com/creadortick-3105/solanabeacon/issues  
 **Documentación:** Ver README.md y archivos .md del proyecto
 
 ---
